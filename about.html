@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - Movie Mania</title>
+    <style>
+        /* --- Root Variables --- */
+        :root {
+            --bg-dark: #0d0d0d;
+            --bg-nav-footer: #1a1a1a;
+            --highlight-red: #ff4c4c;
+            --text-light: #f5f5f5;
+            --text-secondary: #aaaaaa;
+            --font-main: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+        }
+
+        /* --- Base Styles --- */
+        body {
+            margin: 0;
+            font-family: var(--font-main);
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* --- Global Utility --- */
+        a {
+            color: var(--text-light);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        a:hover {
+            color: var(--highlight-red);
+        }
+        .highlight-text {
+            color: var(--highlight-red);
+            font-weight: bold;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        .main-content {
+            flex-grow: 1;
+            padding: 40px 0;
+        }
+        
+        /* --- Navbar Styles (Identical to index.html) --- */
+        .navbar {
+            background-color: var(--bg-nav-footer);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .logo {
+            font-size: 1.5rem;
+            color: var(--highlight-red);
+        }
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 25px;
+            margin: 0;
+            padding: 0;
+        }
+        .nav-toggle {
+            display: none; /* Hidden on desktop */
+            background: none;
+            border: none;
+            color: var(--text-light);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Responsive menu styling */
+        @media (max-width: 768px) {
+            .nav-toggle {
+                display: block;
+            }
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 60px; /* Below the navbar */
+                left: 0;
+                width: 100%;
+                background-color: #111;
+                box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
+                padding: 10px 0;
+                gap: 0;
+            }
+            .nav-links.active {
+                display: flex;
+            }
+            .nav-links li a {
+                padding: 10px 20px;
+                text-align: center;
+                display: block;
+            }
+            .navbar {
+                padding: 10px 20px;
+            }
+        }
+        
+        /* --- About Content Styles --- */
+        .page-header {
+            color: var(--highlight-red);
+            font-size: 2.2rem;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .intro-text {
+            max-width: 900px;
+            margin: 0 auto 50px auto;
+            text-align: center;
+            line-height: 1.6;
+            font-size: 1.1rem;
+        }
+
+        /* Info Card Styling (Similar to contact-box, adapted for structure) */
+        .info-card-grid {
+            display: grid;
+            grid-template-columns: 1fr; /* Single column on mobile */
+            gap: 30px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        .info-card {
+            background-color: var(--bg-nav-footer);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 25px rgba(255, 76, 76, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .info-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 0 35px rgba(255, 76, 76, 0.3);
+        }
+        .info-card h4 {
+            color: var(--highlight-red);
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            border-bottom: 2px solid var(--highlight-red);
+            padding-bottom: 5px;
+        }
+        .info-card ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        .info-card ul li {
+            margin-bottom: 12px;
+            position: relative;
+            padding-left: 20px;
+            line-height: 1.5;
+        }
+        /* Custom red bullet for list items */
+        .info-card ul li::before {
+            content: '•';
+            color: var(--highlight-red);
+            font-size: 1.2rem;
+            position: absolute;
+            left: 0;
+            top: -2px;
+        }
+
+
+        /* --- Footer Styles (Identical to index.html) --- */
+        footer {
+            background-color: var(--bg-nav-footer);
+            padding: 40px 20px;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin-top: 50px;
+            border-top: 3px solid #000;
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            padding-bottom: 30px;
+        }
+        .footer-section h4 {
+            color: var(--highlight-red);
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+        }
+        .footer-section p {
+            color: var(--text-secondary);
+            line-height: 1.6;
+            margin: 0;
+        }
+        .footer-section ul {
+            list-style: none;
+            padding: 0;
+        }
+        .footer-section ul li {
+            margin-bottom: 5px;
+        }
+        .footer-section ul li a {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #333;
+        }
+        .social-links a {
+            color: var(--text-light);
+            margin: 0 10px;
+            font-size: 1rem;
+        }
+        .footer-bottom p {
+            margin: 5px 0;
+        }
+
+        /* --- Media Queries for Responsiveness (Identical to index.html) --- */
+        @media (max-width: 900px) {
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .footer-grid > div:nth-child(3) { /* Help & Support moves to second row */
+                grid-column: 1 / span 2;
+                text-align: center;
+            }
+            .footer-grid > div:nth-child(3) ul {
+                display: flex;
+                justify-content: center;
+                gap: 20px;
+            }
+
+            /* Stack info cards vertically on smaller tablets */
+            .info-card-grid {
+                gap: 20px;
+            }
+        }
+
+        @media (min-width: 769px) {
+            /* On larger screens, arrange info cards side-by-side */
+            .info-card-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 550px) {
+            .footer-grid {
+                grid-template-columns: 1fr; /* Single column on smallest screens */
+                text-align: center;
+            }
+            .footer-grid > div {
+                padding: 10px 0;
+            }
+            .footer-grid > div:nth-child(3) { /* Reset layout for Help & Support */
+                grid-column: 1;
+            }
+            .footer-grid > div:nth-child(3) ul {
+                flex-direction: column;
+                align-items: center;
+                gap: 5px;
+            }
+            .page-header {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="logo">🎥 Movie Mania</div>
+        
+        <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation">☰</button>
+
+        <ul class="nav-links" id="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <!-- Highlighted Link -->
+            <li><a href="about.html" class="highlight-text">About Us</a></li>
+            <li><a href="categories.html">Movies</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+    </nav>
+
+    <!-- Main Content Area -->
+    <div class="main-content">
+        <div class="container">
+            <h2 class="page-header">About Movie Mania</h2>
+            <p class="intro-text">
+                Welcome to <span class="highlight-text">Movie Mania</span> — your ultimate hub for everything movies! Whether you're into Hollywood blockbusters, indie gems, or timeless classics, we bring you reviews, trailers, recommendations, and the latest buzz from the world of cinema. 🍿
+            </p>
+
+            <div class="info-card-grid">
+                
+                <!-- Our Mission Card -->
+                <div class="info-card">
+                    <h4>🎬 Our Mission</h4>
+                    <p>
+                        We believe movies are more than just entertainment — they inspire, connect, and create memories. Our mission is to make every movie lover feel at home by helping you discover, discuss, and experience stories that stay with you forever.
+                    </p>
+                </div>
+
+                <!-- What We Offer Card -->
+                <div class="info-card">
+                    <h4>⭐ What We Offer</h4>
+                    <ul>
+                        <li>Movie Reviews & Ratings</li>
+                        <li>Latest Trailers & News</li>
+                        <li>Genre-Based Recommendations</li>
+                        <li>Community Discussions</li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Footer (Identical to index.html) -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                
+                <!-- Section 1: About -->
+                <div class="footer-section">
+                    <h4>🎥 Movie Mania</h4>
+                    <p>Your one-stop hub for movies — reviews, trailers & more</p>
+                </div>
+
+                <!-- Section 2: Quick Links -->
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="categories.html">Categories</a></li>
+                    </ul>
+                </div>
+
+                <!-- Section 3: Help & Support -->
+                <div class="footer-section">
+                    <h4>Help & Support</h4>
+                    <ul>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms & Conditions</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Footer Bottom -->
+            <div class="footer-bottom">
+                <p class="social-links">
+                    <a href="#">Facebook</a> |
+                    <a href="#">Instagram</a> |
+                    <a href="#">Twitter</a>
+                </p>
+                <p style="color: var(--text-light); margin: 15px 0;">“Cinema is the most beautiful fraud in the world.” –Jean-Luc Godard 🎥✨</p>
+                <p>&copy; 2025 Movie Mania. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript for Mobile Menu Toggle (Identical to index.html) -->
+    <script>
+        document.getElementById('nav-toggle').addEventListener('click', function() {
+            const navLinks = document.getElementById('nav-links');
+            navLinks.classList.toggle('active');
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - Movie Mania</title>
+    <style>
+        /* --- Root Variables --- */
+        :root {
+            --bg-dark: #0d0d0d;
+            --bg-nav-footer: #1a1a1a;
+            --highlight-red: #ff4c4c;
+            --text-light: #f5f5f5;
+            --text-secondary: #aaaaaa;
+            --font-main: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+        }
+
+        /* --- Base Styles --- */
+        body {
+            margin: 0;
+            font-family: var(--font-main);
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* --- Global Utility --- */
+        a {
+            color: var(--text-light);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        a:hover {
+            color: var(--highlight-red);
+        }
+        .highlight-text {
+            color: var(--highlight-red);
+            font-weight: bold;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        .main-content {
+            flex-grow: 1;
+            padding: 40px 0;
+        }
+        
+        /* --- Navbar Styles --- */
+        .navbar {
+            background-color: var(--bg-nav-footer);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .logo {
+            font-size: 1.5rem;
+            color: var(--highlight-red);
+        }
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 25px;
+            margin: 0;
+            padding: 0;
+        }
+        .nav-toggle {
+            display: none; /* Hidden on desktop */
+            background: none;
+            border: none;
+            color: var(--text-light);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Responsive menu styling */
+        @media (max-width: 768px) {
+            .nav-toggle {
+                display: block;
+            }
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 60px; /* Below the navbar */
+                left: 0;
+                width: 100%;
+                background-color: #111;
+                box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
+                padding: 10px 0;
+                gap: 0;
+            }
+            .nav-links.active {
+                display: flex;
+            }
+            .nav-links li a {
+                padding: 10px 20px;
+                text-align: center;
+                display: block;
+            }
+            .navbar {
+                padding: 10px 20px;
+            }
+        }
+        
+        /* --- Contact Box Styles --- */
+        .contact-box {
+            background-color: var(--bg-nav-footer);
+            padding: 30px;
+            border-radius: 10px;
+            margin-top: 50px;
+            box-shadow: 0 0 25px rgba(255, 76, 76, 0.1);
+            max-width: 550px;
+            margin-left: auto;
+            margin-right: auto;
+            transition: transform 0.3s ease;
+        }
+        .contact-box:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 0 35px rgba(255, 76, 76, 0.3);
+        }
+        .contact-box h3 {
+            color: var(--highlight-red);
+            font-size: 1.8rem;
+            margin-bottom: 25px;
+            border-bottom: 2px solid var(--highlight-red);
+            padding-bottom: 10px;
+        }
+        .contact-details p {
+            margin: 10px 0;
+            font-size: 1.1rem;
+        }
+        .contact-details strong {
+            display: inline-block;
+            min-width: 100px;
+            color: var(--text-light);
+        }
+        .contact-details a {
+            color: var(--highlight-red);
+        }
+        .instagram-link {
+            display: inline-flex;
+            align-items: center;
+        }
+        /* Custom filter to make the SVG red-highlighted */
+        .instagram-link img {
+            width: 18px;
+            height: 18px;
+            margin-right: 6px;
+            filter: invert(41%) sepia(99%) saturate(7499%) hue-rotate(329deg) brightness(99%) contrast(101%);
+        }
+
+        /* --- Footer Styles --- */
+        footer {
+            background-color: var(--bg-nav-footer);
+            padding: 40px 20px;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin-top: 50px;
+            border-top: 3px solid #000;
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            padding-bottom: 30px;
+        }
+        .footer-section h4 {
+            color: var(--highlight-red);
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+        }
+        .footer-section p {
+            color: var(--text-secondary);
+            line-height: 1.6;
+            margin: 0;
+        }
+        .footer-section ul {
+            list-style: none;
+            padding: 0;
+        }
+        .footer-section ul li {
+            margin-bottom: 5px;
+        }
+        .footer-section ul li a {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #333;
+        }
+        .social-links a {
+            color: var(--text-light);
+            margin: 0 10px;
+            font-size: 1rem;
+        }
+        .footer-bottom p {
+            margin: 5px 0;
+        }
+
+        /* --- Media Queries for Responsiveness --- */
+        @media (max-width: 900px) {
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .footer-grid > div:nth-child(3) { /* Help & Support moves to second row */
+                grid-column: 1 / span 2;
+                text-align: center;
+            }
+            .footer-grid > div:nth-child(3) ul {
+                display: flex;
+                justify-content: center;
+                gap: 20px;
+            }
+        }
+
+        @media (max-width: 550px) {
+            .footer-grid {
+                grid-template-columns: 1fr; /* Single column on smallest screens */
+                text-align: center;
+            }
+            .footer-grid > div {
+                padding: 10px 0;
+            }
+            .footer-grid > div:nth-child(3) { /* Reset layout for Help & Support */
+                grid-column: 1;
+            }
+            .footer-grid > div:nth-child(3) ul {
+                flex-direction: column;
+                align-items: center;
+                gap: 5px;
+            }
+            .contact-box {
+                margin-top: 30px;
+                padding: 20px;
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="logo">🎥 Movie Mania</div>
+        
+        <!-- Toggle button for mobile menu -->
+        <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation">☰</button>
+
+        <ul class="nav-links" id="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="categories.html">Categories</a></li>
+            <li><a href="contact.html" class="highlight-text">Contact Us</a></li>
+        </ul>
+    </nav>
+
+    <!-- Main Content Area -->
+    <div class="main-content">
+        <div class="container">
+            <!-- Contact Box -->
+            <div class="contact-box">
+                <h3 class="highlight-text">📞 Contact Us</h3>
+                <p style="margin-top: -10px; margin-bottom: 20px;">
+                    Have questions, suggestions, or want to collaborate?
+                </p>
+                <div class="contact-details">
+                    <p>
+                        <strong>Instagram:</strong>
+                        <a href="https://instagram.com/vank.shyam" target="_blank" class="instagram-link">
+                            <!-- SVG image source kept from previous example -->
+                            <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/instagram.svg" alt="Instagram Icon">
+                            @vank.shyam
+                        </a> 
+                    </p>
+                    <p>
+                        <strong>Email:</strong> 
+                        <a href="mailto:shyamstrikess@gmail.com">shyamstrikess@gmail.com</a>
+                    </p>
+                    <p>
+                        <strong>Phone:</strong> 
+                        <a href="tel:+919687518596">+91 96875 18596</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                
+                <!-- Section 1: About -->
+                <div class="footer-section">
+                    <h4>🎥 Movie Mania</h4>
+                    <p>Your one-stop hub for movies — reviews, trailers & more</p>
+                </div>
+
+                <!-- Section 2: Quick Links -->
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="categories.html">Categories</a></li>
+                    </ul>
+                </div>
+
+                <!-- Section 3: Help & Support -->
+                <div class="footer-section">
+                    <h4>Help & Support</h4>
+                    <ul>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms & Conditions</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Footer Bottom -->
+            <div class="footer-bottom">
+                <p class="social-links">
+                    <a href="#">Facebook</a> |
+                    <a href="#">Instagram</a> |
+                    <a href="#">Twitter</a>
+                </p>
+                <p style="color: var(--text-light); margin: 15px 0;">“Cinema is the most beautiful fraud in the world.” –Jean-Luc Godard 🎥✨</p>
+                <p>&copy; 2025 Movie Mania. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript for Mobile Menu Toggle -->
+    <script>
+        document.getElementById('nav-toggle').addEventListener('click', function() {
+            const navLinks = document.getElementById('nav-links');
+            navLinks.classList.toggle('active');
+        });
+    </script>
+</body>
+</html>

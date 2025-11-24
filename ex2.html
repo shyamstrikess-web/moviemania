@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en">
+
+<head>
+       
+    <meta charset="utf-8" />
+       
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+        <title id="pageTitle">MOVIEMANIA - Movie Information</title>
+       
+       
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+       
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+       
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+       
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;900&amp;display=swap"        
+        rel="stylesheet" />
+       
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
+       
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#ec131e",
+                        "background-light": "#f8f6f6",
+                        "background-dark": "#121212",
+                    },
+                    fontFamily: {
+                        "display": ["Be Vietnam Pro", "sans-serif"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Be Vietnam Pro', sans-serif;
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        /* Responsive Background Helper Classes */
+        /* Ensures the background image always covers the container area */
+        .bg-cover-important {
+            background-size: cover !important;
+        }
+
+        /* Fallback Placeholder URL (Dune-themed mock poster) */
+        .fallback-bg-url {
+            background-image: url('https://placehold.co/1280x720/1c1917/fca5a5?text=DUNE+POSTER+MOCK');
+        }
+
+        #movie-rating {
+            color: rgb(177, 228, 21);
+        }
+    </style>
+</head>
+
+<body class="bg-background-light dark:bg-background-dark font-display text-gray-800 dark:text-gray-100">
+    <div class="relative flex h-auto min-h-screen w-full flex-col group/design-root overflow-x-hidden">
+        <div class="layout-container flex h-full grow flex-col">
+            <div class="flex flex-1 justify-center">
+                <div class="layout-content-container flex flex-col w-full max-w-7xl flex-1">
+                    <header
+                        class="sticky top-0 z-50 flex items-center justify-between whitespace-nowrap bg-background-dark/80 backdrop-blur-sm px-4 sm:px-6 lg:px-8 py-3 border-b border-solid border-white/10">
+                        <div class="flex items-center gap-8">
+                            <div class="flex items-center gap-3 text-white">
+                                <div class="size-6 text-primary">
+                                    <g clip-path="url(#clip0_6_330)">
+                                        <path clip-rule="evenodd"
+                                            d="M24 0.757355L47.2426 24L24 47.2426L0.757355 24L24 0.757355ZM21 35.7574V12.2426L9.24264 24L21 35.7574Z"
+                                            fill="currentColor" fill-rule="evenodd"></path>
+                                    </g>
+                                    <defs>
+                                        <clipPath id="clip0_6_330">
+                                            <rect fill="white" height="48" width="48"></rect>
+                                        </clipPath>
+                                    </defs>
+                                    </svg>
+                                </div>
+                                <a href="index.html">
+                                    <h2 class="text-white text-xl font-bold leading-tight tracking-[-0.015em]">
+                                        Home
+                                    </h2>
+                                </a>
+                            </div>
+                        </div>
+                    </header>
+                    <main class="flex-grow">
+                        <div class="relative">
+                            <div
+                                class="absolute inset-0 bg-gradient-to-t from-background-dark via-background-dark/70 to-transparent">
+                            </div>
+                            <div id="hero-background-1"
+                                class="flex min-h-[60vh] md:min-h-[75vh] flex-col bg-top bg-no-repeat items-start justify-end px-4 sm:px-6 lg:px-8 pb-16 md:pb-24 fallback-bg-url bg-cover-important"
+                                data-alt="A dramatic movie poster" style="background-position: top;">
+                            </div>
+                            <div id="hero-background-2"
+                                class="absolute inset-0 flex min-h-[60vh] md:min-h-[75vh] flex-col bg-top bg-no-repeat items-start justify-end px-4 sm:px-6 lg:px-8 pb-16 md:pb-24 fallback-bg-url bg-cover-important"
+                                data-alt="A dramatic movie poster"
+                                style='background-image: linear-gradient(rgba(18, 18, 18, 0) 0%, rgba(18, 18, 18, 0.8) 80%, rgba(18, 18, 18, 1) 100%), url("https://placehold.co/1280x720/1c1917/fca5a5?text=DUNE+POSTER+MOCK");'>
+
+                                <div class="relative z-10 flex flex-col gap-4 text-left max-w-3xl w-full">
+                                    <h1 id="movie-title"
+                                        class="text-white text-4xl font-black leading-tight tracking-[-0.033em] sm:text-5xl md:text-6xl md:font-black md:leading-tight md:tracking-[-0.033em]">
+                                        Dune: Part Two
+                                         </h1>
+                                        <h3 id="movie-rating"                                        
+                                        class="text-primary text-xl font-bold leading-normal md:text-2xl">
+                                        Rating: N/A
+                                    </h3>
+                                    <h2 id="movie-synopsis"                                        
+                                        class="text-white/80 text-base font-normal leading-normal md:text-lg md:font-normal md:leading-normal">
+                                        Follow the mythic journey of Paul
+                                        Atreides as he unites with Chani and the
+                                        Fremen while on a warpath of revenge
+                                        against the conspirators who destroyed his
+                                        family.
+                                    </h2>
+                                    <div class="flex flex-col gap-3 mt-4 md:flex-row md:flex-wrap">
+                                        <button id="watch-trailer-button"
+                                            class="flex min-w-[84px] max-w-xs cursor-pointer items-center justify-center overflow-hidden rounded-lg h-12 px-6 bg-primary text-white text-base font-bold leading-normal tracking-[0.015em] hover:bg-primary/90 transition-colors gap-2">
+                                            <span class="material-symbols-outlined">play_arrow</span>
+                                            <span class="truncate">Watch Trailer</span>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </main>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /**
+         * Function to load movie data from localStorage and update the page elements.
+         * NOTE: Using localStorage is generally discouraged for persistent data in production apps.
+         */
+        function loadMovieDetails() {
+            // 1. Get the JSON string from localStorage using the key set in the home page
+            const movieDataString = localStorage.getItem("selectedMovie");
+
+            // Default placeholder values
+            const defaultMovie = {
+                title: "Dune: Part Two (Placeholder)",
+                rating: "8.8/10",
+                category: "Sci-Fi/Adventure",
+                img: 'https://placehold.co/1280x720/1c1917/fca5a5?text=DUNE+POSTER+MOCK'
+            };
+
+            let movie = defaultMovie;
+
+            // 2. Check if data exists and parse it
+            if (movieDataString) {
+                try {
+                    movie = JSON.parse(movieDataString);
+                } catch (e) {
+                    console.error("Error parsing movie data from localStorage. Using defaults.", e);
+                }
+            } else {
+                console.warn("No movie data found in localStorage. Using defaults.");
+            }
+
+            // --- Update DOM Elements using getElementById ---
+
+            // Title and Page Title
+            const titleElement = document.getElementById("movie-title");
+            titleElement.textContent = movie.title;
+            document.getElementById("pageTitle").textContent = movie.title + " | MOVIEMANIA";
+
+            // Rating
+            const ratingElement = document.getElementById("movie-rating");
+            ratingElement.textContent = "Rating:  " + (movie.rating || "N/A");
+
+            // Synopsis 
+            const synopsisElement = document.getElementById("movie-synopsis");
+            synopsisElement.textContent = "Genre: " + (movie.category || "N/A");
+            // Background Images
+            const bgElement1 = document.getElementById("hero-background-1");
+            const bgElement2 = document.getElementById("hero-background-2");
+
+            // The URL for the movie poster/background image (use the provided URL if available, otherwise fallback)
+            const imageUrl = movie.img || defaultMovie.img;
+
+            // Update the style for the first background container
+            bgElement1.style.backgroundImage = `url('${imageUrl}')`;
+
+            // Update the style for the second background container (with gradient overlay)
+            bgElement2.style.backgroundImage = `linear-gradient(rgba(18, 18, 18, 0) 0%, rgba(18, 18, 18, 0.8) 80%, rgba(18, 18, 18, 1) 100%), url("${imageUrl}")`;
+
+            // Ensure background size is cover for responsiveness
+            bgElement1.classList.add('bg-cover-important');
+            bgElement2.classList.add('bg-cover-important');
+
+
+            // 🔥 START MODIFIED CODE: Trailer Button Functionality 🔥
+
+            // 1. Get the button element
+            const trailerButton = document.getElementById("watch-trailer-button");
+
+            // 2. Encode the movie title for a URL query
+            const searchQuery = encodeURIComponent(movie.title + " official trailer");
+
+            // 3. Create the YouTube search URL
+            const youtubeUrl = `https://www.youtube.com/results?search_query=${searchQuery}`;
+
+            // 4. Set the event listener to redirect when clicked
+            trailerButton.addEventListener('click', () => {
+                window.open(youtubeUrl, '_blank'); // Open the link in a new tab
+            });
+            // 🔥 END MODIFIED CODE 🔥
+        }
+
+        // Run the function when the page is fully loaded
+        document.addEventListener("DOMContentLoaded", loadMovieDetails);
+    </script>
+</body>
+
+</html>
